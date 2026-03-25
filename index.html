@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tria Store — Luxury Fashion</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- LOADER -->
+  <div id="loader">
+    <div class="loader-logo">TRIA<span>store</span></div>
+    <div class="loader-bar"><div class="loader-fill"></div></div>
+  </div>
+
+  <canvas id="bgCanvas"></canvas>
+
+  <!-- KVKK BANNER -->
+  <div class="cookie-banner" id="cookieBanner">
+    <p>🍪 Deneyimini kişiselleştirmek için çerezler kullanıyoruz. <a href="#">Gizlilik Politikası</a></p>
+    <div class="cookie-btns">
+      <button class="btn-outline-sm" onclick="closeCookie()">Reddet</button>
+      <button class="btn-gold-sm" onclick="closeCookie()">Kabul Et</button>
+    </div>
+  </div>
+
+  <!-- HOŞGELDIN POPUP -->
+  <div class="popup-overlay" id="welcomeOverlay"></div>
+  <div class="welcome-popup" id="welcomePopup">
+    <button class="popup-close" onclick="closeWelcome()">✕</button>
+    <div class="popup-emoji">🎁</div>
+    <h3>Hoş Geldiniz!</h3>
+    <p>İlk alışverişinizde <strong>%10 indirim</strong> kazanın.</p>
+    <input type="email" placeholder="E-posta adresiniz" class="popup-input" />
+    <button class="btn-primary full-width" onclick="closeWelcome()">İndirimi Al</button>
+    <span class="popup-skip" onclick="closeWelcome()">Hayır, teşekkürler</span>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="nav-logo">TRIA<span>store</span></div>
+    <ul class="nav-links">
+      <li><a href="#" class="active">Anasayfa</a></li>
+      <li><a href="#kadin">Kadın</a></li>
+      <li><a href="#erkek">Erkek</a></li>
+      <li><a href="#cocuk">Çocuk</a></li>
+      <li><a href="#markalar">Markalar</a></li>
+    </ul>
+    <div class="nav-actions">
+      <div class="search-wrap">
+        <input type="text" id="searchInput" placeholder="Ürün ara..." oninput="liveSearch(this.value)" />
+        <button class="icon-btn search-toggle" onclick="toggleSearch()">🔍</button>
+      </div>
+      <button class="icon-btn" onclick="toggleWishlist()" title="Favoriler">🤍 <span class="wish-count" id="wishCount" style="display:none">0</span></button>
+      <button class="icon-btn cart-btn" title="Sepet">🛍️ <span class="cart-count">0</span></button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-eyebrow"><div class="hero-line"></div><span>Yeni Sezon 2025 Koleksiyonu</span></div>
+    <h1>Her Yaşa,<em>Her Stile.</em></h1>
+    <p class="hero-sub">Nike, Adidas, Puma, Columbia ve daha fazlası.<br/>Çocuk, Kadın ve Erkek koleksiyonları tek çatı altında.</p>
+    <div class="hero-btns">
+      <a href="#urunler" class="btn-primary">Koleksiyonu Keşfet</a>
+      <a href="#markalar" class="btn-outline">Markalar</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num" data-target="6">0</div><div class="stat-label">Premium Marka</div></div>
+      <div class="stat"><div class="stat-num" data-target="24">0</div><div class="stat-label">Ürün</div></div>
+      <div class="stat"><div class="stat-num" data-target="3">0</div><div class="stat-label">Kategori</div></div>
+      <div class="stat"><div class="stat-num" data-target="30">0</div><div class="stat-label">Gün İade</div></div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-wrap"><div class="marquee-track" id="marqueeTrack"></div></div>
+
+  <!-- MARKALAR -->
+  <section class="markalar" id="markalar">
+    <div class="section-header"><div class="line"></div><h2 class="section-title">Markalarımız</h2><div class="line"></div></div>
+    <div class="marka-grid">
+      <div class="marka-card" onclick="filterBrand('Nike')">Nike</div>
+      <div class="marka-card" onclick="filterBrand('Adidas')">Adidas</div>
+      <div class="marka-card" onclick="filterBrand('Puma')">Puma</div>
+      <div class="marka-card" onclick="filterBrand('Columbia')">Columbia</div>
+      <div class="marka-card" onclick="filterBrand('New Balance')">New Balance</div>
+      <div class="marka-card" onclick="filterBrand('Under Armour')">Under Armour</div>
+    </div>
+  </section>
+
+  <!-- ÜRÜNLER -->
+  <section class="urunler" id="urunler">
+    <div class="section-header"><div class="line"></div><h2 class="section-title">Koleksiyon</h2><div class="line"></div></div>
+    <div class="filter-bar">
+      <div class="category-tabs">
+        <button class="tab active" onclick="filterCat('hepsi',this)">Tümü</button>
+        <button class="tab" onclick="filterCat('kadin',this)">Kadın</button>
+        <button class="tab" onclick="filterCat('erkek',this)">Erkek</button>
+        <button class="tab" onclick="filterCat('cocuk',this)">Çocuk</button>
+        <button class="tab tab-gold" onclick="filterBadge('Yeni',this)">✦ Yeni</button>
+        <button class="tab tab-gold" onclick="filterBadge('İndirim',this)">% İndirim</button>
+      </div>
+      <div class="sort-bar">
+        <select id="sortSelect" onchange="sortProducts()">
+          <option value="default">Sırala</option>
+          <option value="low">Fiyat ↑</option>
+          <option value="high">Fiyat ↓</option>
+          <option value="name">İsim A-Z</option>
+        </select>
+      </div>
+    </div>
+    <div class="results-info" id="resultsInfo"></div>
+    <div class="product-grid" id="productGrid"></div>
+  </section>
+
+  <!-- BANNERLAR -->
+  <section class="banner" id="kadin">
+    <div class="banner-content pink">
+      <span class="banner-tag">Kadın Koleksiyonu</span>
+      <h2>Şıklık Her Adımda</h2>
+      <p>Nike, Adidas ve Puma'nın en yeni kadın koleksiyonları sizi bekliyor.</p>
+      <button class="btn-primary" onclick="filterCat('kadin',document.querySelectorAll('.tab')[1])">Keşfet</button>
+    </div>
+  </section>
+  <section class="banner" id="erkek">
+    <div class="banner-content dark">
+      <span class="banner-tag">Erkek Koleksiyonu</span>
+      <h2>Performans & Stil</h2>
+      <p>Columbia ve Under Armour ile her koşulda hazır ol.</p>
+      <button class="btn-primary" onclick="filterCat('erkek',document.querySelectorAll('.tab')[2])">Keşfet</button>
+    </div>
+  </section>
+  <section class="banner" id="cocuk">
+    <div class="banner-content blue">
+      <span class="banner-tag">Çocuk Koleksiyonu</span>
+      <h2>Renkli & Eğlenceli</h2>
+      <p>2-14 yaş arası çocuklar için konforlu ve dayanıklı kıyafetler.</p>
+      <button class="btn-primary" onclick="filterCat('cocuk',document.querySelectorAll('.tab')[3])">Keşfet</button>
+    </div>
+  </section>
+
+  <!-- ÜRÜN DETAY MODAL -->
+  <div class="modal-overlay" id="modalOverlay" onclick="closeModal()"></div>
+  <div class="product-modal" id="productModal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+
+  <!-- FAVORİLER PANELİ -->
+  <div class="cart-overlay" id="wishOverlay" onclick="closeWishlist()"></div>
+  <div class="cart-panel" id="wishPanel">
+    <div class="cart-header"><h3>Favorilerim</h3><button onclick="closeWishlist()">✕</button></div>
+    <div class="cart-items" id="wishItems"></div>
+  </div>
+
+  <!-- SEPET -->
+  <div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+  <div class="cart-panel" id="cartPanel">
+    <div class="cart-header"><h3>Sepetim</h3><button onclick="closeCart()">✕</button></div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer">
+      <div class="cart-total">Toplam <strong id="cartTotal">0 TL</strong></div>
+      <button class="btn-primary full-width">Ödemeye Geç →</button>
+    </div>
+  </div>
+
+  <!-- SCROLL TO TOP -->
+  <button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div>
+        <div class="nav-logo">TRIA<span>store</span></div>
+        <p class="footer-desc">Çocuk, Kadın ve Erkek giyiminde premium markaların güvenilir adresi.</p>
+        <div class="social-links">
+          <a href="#" class="social-btn">📸</a>
+          <a href="#" class="social-btn">📘</a>
+          <a href="#" class="social-btn">🐦</a>
+          <a href="#" class="social-btn">▶️</a>
+        </div>
+      </div>
+      <div>
+        <h4>Kategoriler</h4>
+        <ul><li onclick="filterCat('kadin',null)">Kadın</li><li onclick="filterCat('erkek',null)">Erkek</li><li onclick="filterCat('cocuk',null)">Çocuk</li></ul>
+      </div>
+      <div>
+        <h4>Markalar</h4>
+        <ul>
+          <li onclick="filterBrand('Nike')">Nike</li>
+          <li onclick="filterBrand('Adidas')">Adidas</li>
+          <li onclick="filterBrand('Puma')">Puma</li>
+          <li onclick="filterBrand('Columbia')">Columbia</li>
+          <li onclick="filterBrand('New Balance')">New Balance</li>
+        </ul>
+      </div>
+      <div>
+        <h4>İletişim</h4>
+        <ul>
+          <li>📍 İstanbul, Türkiye</li>
+          <li>📞 0212 000 00 00</li>
+          <li>✉️ info@triastore.com</li>
+        </ul>
+        <h4 style="margin-top:20px">Bülten</h4>
+        <div class="newsletter">
+          <input type="email" placeholder="E-posta" />
+          <button class="btn-gold-sm">→</button>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 TriaStore. Tüm hakları saklıdır.</span>
+      <span>Premium Fashion · Est. 2025</span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
